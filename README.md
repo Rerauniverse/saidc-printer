@@ -6,7 +6,7 @@
 
 全部楼层驱动 + macOS 驱动 + 图文安装说明打包为一个 zip：
 
-[下载 C5570.zip（约 73MB，无需登录）](https://github.com/Rerauniverse/saidc-printer/releases/download/v1.0/C5570.zip)
+[下载 C5570.zip（约 86MB，无需登录）](https://github.com/Rerauniverse/saidc-printer/releases/download/v1.0/C5570.zip)
 
 ## 楼层映射
 
