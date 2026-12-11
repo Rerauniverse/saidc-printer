@@ -15,6 +15,7 @@
 | 一层 | FF K505p for ApeosPort C5570-1层打印机 | 192.168.16.79 | `一层/` |
 | 二层生态 | FF K505p for ApeosPort C5570-2层生态打印机 | 192.168.16.103 | `二层生态/` |
 | 二层研发（2南） | FF K505p for ApeosPort C5570-2南 | 192.168.26.188 | `二层研发/` |
+| 三层 | 超智算三楼 C5570 | 192.168.16.62 | `三层/` |
 | 四层 | FF K505p for ApeosPort C5570-4 | 192.168.16.16 | `四层/` |
 | 五层 | FF K505p for ApeosPort C5570-5 | 192.168.16.31 | `五层/` |
 
@@ -23,7 +24,7 @@
 ## 目录结构
 
 ```
-一层/ 二层生态/ 二层研发/ 四层/ 五层/   # 各楼层驱动（解压后目录，根级 setup.exe 一键安装）
+一层/ 二层生态/ 二层研发/ 三层/ 四层/ 五层/   # 各楼层驱动（解压后目录，根级 setup.exe 一键安装）
 saidc-printer/            # WorkBuddy Skill（SKILL.md + 安装脚本 + 参考资料）
 新打印机一键安装方法.doc   # 图文安装说明（Win10）
 macos 苹果/                # macOS 驱动 dmg + 视频教程
@@ -46,7 +47,7 @@ python saidc-printer/scripts/install_printer.py install 1 --force   # 一键安�
 python saidc-printer/scripts/install_printer.py uninstall 1 --yes   # 卸载
 ```
 
-楼层标识：`1` / `2eco` / `2rd` / `4` / `5`，也可直接用 IP。驱动已解压为目录，无需 WinRAR 等解压工具。
+楼层标识：`1` / `2eco` / `2rd` / `3`（三层） / `4` / `5`，也可直接用 IP。驱动已解压为目录，无需 WinRAR 等解压工具。
 
 **自动下载驱动**：同事电脑上无需手动拷贝驱动 —— skill 会自动从本仓库下载（公开仓库无需登录）。
 

@@ -1,6 +1,6 @@
 ---
 name: saidc-printer
-description: 自动安装公司各楼层富士胶片（FUJIFILM/Fuji Xerox）ApeosPort C5570 网络打印机驱动到 Windows 或 macOS 电脑。当用户要求安装打印机、安装打印机驱动、配置网络打印机，或提到楼层打印机（一层/二层/四层/五层、2南、生态打印机）、C5570、5570、192.168.16.x、192.168.26.188、FF K505p 等场景时使用。支持列出打印机映射、连通性检查、一键运行安装包、卸载旧打印机与端口。
+description: 自动安装公司各楼层富士胶片（FUJIFILM/Fuji Xerox）ApeosPort C5570 网络打印机驱动到 Windows 或 macOS 电脑。当用户要求安装打印机、安装打印机驱动、配置网络打印机，或提到楼层打印机（一层/二层/三层/四层/五层、2南、生态打印机、超智算三楼）、C5570、5570、192.168.16.x、192.168.26.188、FF K505p 等场景时使用。支持列出打印机映射、连通性检查、一键运行安装包、卸载旧打印机与端口。
 agent_created: true
 ---
 
@@ -35,7 +35,7 @@ python scripts/install_printer.py uninstall 1
 python scripts/install_printer.py uninstall 1 --yes
 ```
 
-楼层标识支持：`1`、`2eco`（二层生态）、`2rd`（二层研发/2南）、`4`、`5`，也可直接用 IP。
+楼层标识支持：`1`、`2eco`（二层生态）、`2rd`（二层研发/2南）、`3`（三层/超智算三楼）、`4`、`5`，也可直接用 IP。
 
 ## 工作流
 
@@ -47,7 +47,7 @@ python scripts/install_printer.py uninstall 1 --yes
 
 ## 注意事项
 
-- 驱动以解压后的目录形式存放：`一层/`、`二层生态/`、`二层研发/`、`四层/`、`五层/`（各含根级 `setup.exe` 与 `EzInst/setup.ini`）。可放本地根目录，也可存于 GitHub 仓库 `Rerauniverse/saidc-printer`；本地缺失时脚本自动下载仓库 archive 并解出对应目录（可用环境变量 `PRN_DRIVER_GITHUB_REPO` / `PRN_DRIVER_GITHUB_BRANCH` 覆盖）。
+- 驱动以解压后的目录形式存放：`一层/`、`二层生态/`、`二层研发/`、`三层/`、`四层/`、`五层/`（各含根级 `setup.exe` 与 `EzInst/setup.ini`）。可放本地根目录，也可存于 GitHub 仓库 `Rerauniverse/saidc-printer`；本地缺失时脚本自动下载仓库 archive 并解出对应目录（可用环境变量 `PRN_DRIVER_GITHUB_REPO` / `PRN_DRIVER_GITHUB_BRANCH` 覆盖）。
 - 下载认证按优先级读取：环境变量 `GITHUB_TOKEN` → `gh auth token` → git 凭据管理器。公开仓库无凭据也可直接下载；私有仓库则需要凭据且为协作者。
 - **完整性校验**：安装前脚本对 `setup.exe`、`EzInst/setup.exe`、`EzInst/verup.exe` 做 SHA256 校验（KNOWN_HASHES），与可信版本不符即拒绝安装，防止仓库内容被篡改注入恶意程序。更新驱动版本后运行 `hash <楼层>` 获取新哈希并更新脚本。
 - 安装需要管理员权限；脚本通过 UAC 弹窗提升，不可在无确认的情况下静默提权。
